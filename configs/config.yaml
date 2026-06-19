@@ -1,0 +1,23 @@
+data:
+  hierarchy:
+    - store_id
+    - dept_id
+    - item_id
+  forecast_horizon: 28
+  cv_windows: 3
+
+model:
+  lgbm:
+    n_estimators: 1000
+    learning_rate: 0.05
+    num_leaves: 63
+    min_child_samples: 50
+
+uplift:
+  treatment_col: promo_flag
+  control_val: 0
+  treatment_val: 1
+
+inventory:
+  service_level_z: 1.645   # 95% service level
+  lead_time_days: 7
